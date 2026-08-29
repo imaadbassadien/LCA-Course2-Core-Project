@@ -29,15 +29,20 @@ async function logout() {
 
 <template>
   <div id="app">
-    <nav v-if="user" class="navbar">
+    <nav class="navbar">
       <div class="brand">ModernTech HR</div>
       <div class="nav-links">
-        <router-link to="/dashboard">Dashboard</router-link>
-        <router-link to="/employees">Employees</router-link>
-        <router-link to="/departments">Departments</router-link>
-        <router-link to="/time-off">Time Off</router-link>
-        <router-link to="/payroll">Payroll</router-link>
-        <button @click="logout">Logout</button>
+        <template v-if="user">
+          <router-link to="/dashboard">Dashboard</router-link>
+          <router-link to="/employees">Employees</router-link>
+          <router-link to="/departments">Departments</router-link>
+          <router-link to="/time-off">Time Off</router-link>
+          <router-link to="/payroll">Payroll</router-link>
+          <button @click="logout">Logout</button>
+        </template>
+        <template v-else>
+          <router-link to="/login">Login</router-link>
+        </template>
       </div>
     </nav>
 
